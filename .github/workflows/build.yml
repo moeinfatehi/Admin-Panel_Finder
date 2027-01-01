@@ -1,0 +1,43 @@
+name: Build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the source
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Run the same checks as scripts/check-ci.sh
+        run: ./scripts/check-ci.sh
+
+      - name: Upload the jar as a build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: extension-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+      - name: Attach the jar to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v3.1.1
+        with:
+          files: build/libs/*.jar
