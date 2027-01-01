@@ -1,4 +1,45 @@
-/nbproject/private/
+# Build output
 /build/
 /dist/
+/bin/
+/out/
+*.class
 
+# Gradle
+.gradle/
+gradle-app.setting
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+/.settings/
+
+# Packaged artifacts
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Logs and crash dumps
+*.log
+hs_err_pid*
+replay_pid*
+
+# OS cruft
+.DS_Store
+Thumbs.db
