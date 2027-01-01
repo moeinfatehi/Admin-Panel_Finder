@@ -7,7 +7,10 @@ repositories {
 }
 
 dependencies {
-    implementation 'net.portswigger.burp.extender:burp-extender-api:1.7.22'
+    // The Burp Extender API is provided by Burp Suite itself at run time, so it is a
+    // compile-only dependency and must not be packaged into the extension jar.
+    // PortSwigger's own extension template declares the API the same way.
+    compileOnly 'net.portswigger.burp.extender:burp-extender-api:1.7.22'
 }
 
 sourceSets {
@@ -21,14 +24,25 @@ sourceSets {
     }
 }
 
-task makeJar(type: Jar) {
-
-    archiveBaseName = project.name 
-    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
-    with jar
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
 }
 
-compileJava {
-    targetCompatibility '1.8'
-    sourceCompatibility '1.8'
+// Produces the jar to load into Burp. It contains this extension's own classes and
+// resources plus any real runtime dependencies, and deliberately no Burp API classes.
+tasks.register('makeJar', Jar) {
+    archiveBaseName = project.name
+    archiveVersion = ''
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from sourceSets.main.output
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
 }
+
+// The check that no Burp API class is packaged lives in scripts/check-ci.sh, which
+// the GitHub workflow also runs. Keeping it out of the build file keeps the build
+// itself simple and the gate in one place.
+
+tasks.named('build').configure { dependsOn 'makeJar' }
