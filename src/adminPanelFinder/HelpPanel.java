@@ -110,7 +110,7 @@ public class HelpPanel extends javax.swing.JPanel {
 
         aboutTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"Version", "0.1"},
+                {"Version", "0.2"},
                 {"Creator", "Moein Fatehi"},
                 {"Email", "moein.fatehi@gmail.com"},
                 {"Website", "moeinfatehi.ir"},
