@@ -128,3 +128,20 @@ A correct jar:
   (`Backup Finder` shows 0.2, `CVSS Calculator` shows 1.0). A store update is a pull request
   against PortSwigger's fork of this repository plus an "Update for existing extension" issue on
   `PortSwigger/extension-portal`. Submission needs the Founder's decision; nothing has been sent.
+
+## Verification status as of 2027-01-01
+
+The build and the gate are verified; the load behaviour is not.
+
+Verified, on a clean checkout of this branch built by GitHub Actions from the committed source
+(not on a developer machine):
+
+- `./gradlew makeJar` succeeds — the wrapper, the `compileOnly` API dependency and the Java 17
+  target all work from a bare clone with only a JDK present;
+- `scripts/check-ci.sh` reports `gate: all passed`;
+- the resulting jar is a readable archive containing `burp/BurpExtender.class`, zero
+  `burp/I*.class`, and Java 17 bytecode.
+
+Not verified: whether any of this changes what Burp does with the jar. No jar from this branch has
+been loaded into Burp. That is the outstanding test described above, and until it is done the two
+open issues should not be told that their problem is solved.
